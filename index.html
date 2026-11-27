@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Art of Dying · A Pop-Up Atlas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="vista" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+    <canvas
+      id="stage"
+      aria-label="An open pop-up book on a green table. Drag either page or use the arrow keys to turn."
+    ></canvas>
+    <div class="shade"></div>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 36 32"
+          width="35"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            d="M2 6q8-3 15 2v21Q10 24 2 26zM33 6q-8-3-16 2v21q8-5 16-3zM6 2q7 0 11 5M29 2q-7 0-12 5"
+          />
+        </svg>
+        <div>The Art of Dying<small>A POP-UP ATLAS</small></div>
+      </div>
+      <nav>
+        <button id="music" aria-label="Play or pause background music" aria-pressed="false">♫ <span>Music off</span></button><button id="write">My essay</button
+        ><button id="reset" aria-label="Reset view">
+          ↺ <span>Reset view</span></button
+        ><button
+          id="sound"
+          aria-label="Toggle page sounds"
+          aria-pressed="false"
+        >
+          ♩ <span>Sound off</span></button
+        ><button id="map">⌖ <span>Map</span></button>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow" id="chapter"></p>
+      <h1></h1>
+      <p id="region"></p>
+      <button id="hint" class="hint"></button>
+    </main>
+    <section id="explorer" aria-label="Scene exploration">
+      <button id="orbit" aria-pressed="false">Explore in 3D</button>
+      <div id="orbitTools" hidden><small>Drag to orbit · scroll to zoom</small><div>
+       <button id="near" aria-label="Zoom in">+</button><button id="far" aria-label="Zoom out">−</button>
+       <button id="operate"></button> <button id="enterSet" aria-pressed="false">Enter environment</button></div><div class="environmentTools"><label>Objects <select id="envList" aria-label="Inspect a background object"></select></label><label>Volume <input type="range" id="mix" aria-label="Master volume" min="0" max="100" value="76"></label><button id="muteAll">Mute all</button><button id="quiet" hidden>Hide text</button></div></div></section>
+    <aside id="objectStudy" hidden aria-live="polite"><button aria-label="Close object study" id="dismissObject">×</button><small>ENVIRONMENT STUDY</small><h2></h2><em></em><p></p><button id="relatedReading">Read the chapter analysis ↗</button></aside>
+    <div id="markers"></div><div id="scenicNotes"></div>
+    <aside id="exchange" hidden aria-live="polite"><small>ADAPTED DIALOGUE · CHAPTER SCENE</small><button id="closeLine" aria-label="Close dialogue">×</button><strong></strong><p></p><button id="continueLine"></button></aside>
+    <footer>
+      <div class="journey">
+        <p class="eyebrow">LAILA’S JOURNEY</p>
+        <p id="line"></p>
+        <button id="endnotes" hidden>Notes &amp; sources ↗</button><button id="read">Read this page <b>↗</b></button> <button id="playLines">Play scene ▷</button>
+      </div>
+      <section class="controls">
+        <div class="eyebrow">DRAG THE PAGE TO TURN</div>
+        <div class="turn">
+          <button id="prev" aria-label="Previous chapter">←</button>
+          <div class="scrub">
+            <div id="dots"></div>
+            <input
+              id="slider"
+              aria-label="Scrub through chapters"
+              type="range"
+              min="0"
+              max="8"
+              step=".001"
+              value="0"
+            />
+          </div>
+          <button id="next" aria-label="Next chapter">→</button>
+        </div>
+        <small id="count"></small>
+      </section>
+    </footer>
+    <div class="backdrop" hidden></div>
+    <dialog id="reader">
+      <button class="close" aria-label="Close">×</button>
+      <p class="eyebrow" id="rNum"></p>
+      <h2 id="rTitle"></h2>
+      <p class="ital" id="rReg"></p>
+      <p id="rStory"></p>
+      <hr />
+      <p class="eyebrow" id="cardKind">OBJECT STUDY</p>
+      <p id="rNote"></p>
+      <div id="cardChoices"></div><button class="textbtn" id="sourceLink">Sources at the back ↗</button><button class="textbtn" id="exhibit">Literary reading room ↗</button>
+    </dialog>
+    <dialog id="atlas">
+      <button class="close" aria-label="Close">×</button>
+      <p class="eyebrow">THE POP-UP ATLAS</p>
+      <h2>Nine scenes, five chapters</h2>
+      <svg id="island" viewBox="0 0 480 210" aria-hidden="true">
+        <defs>
+          <pattern
+            id="waves"
+            width="22"
+            height="14"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M2 8q4-3 8 0t8 0"
+              fill="none"
+              stroke="#819b94"
+              opacity=".45"
+            />
+          </pattern>
+        </defs>
+        <rect width="480" height="210" fill="#b3c7bd" />
+        <rect width="480" height="210" fill="url(#waves)" />
+        <path
+          d="M30 136Q48 90 100 96T180 60Q214 26 264 45T353 36Q398 22 451 69L398 106 373 137 304 130 260 163 180 151 115 182 54 171Z"
+          fill="#d6c58e"
+          stroke="#738568"
+          stroke-width="3"
+        />
+        <path
+          d="M70 137 Q105 91 155 124T239 92T331 86T412 66"
+          fill="none"
+          stroke="#965e46"
+          stroke-width="2"
+          stroke-dasharray="5 5"
+        />
+      </svg>
+      <div id="pins"></div>
+      <button class="textbtn" id="mapEx">Literary reading room ↗</button>
+    </dialog>
+    <dialog id="study">
+      <button class="close" aria-label="Close">×</button>
+      <p class="eyebrow">ENGL C1000 · JAMES GU</p>
+      <h2>Literary reading room</h2>
+      <input
+        id="search"
+        type="search"
+        aria-label="Search the exhibit"
+        placeholder="Search chapters, characters, and passages"
+      />
+      <div id="results"></div>
+      <select id="topic" aria-label="Choose exhibit"></select>
+      <article id="article"></article>
+    </dialog>
+    <script src="assets/three.min.js"></script>
+    <script src="assets/puppets.js"></script>
+    <script src="story.js"></script>
+    <script src="my-essay.js"></script>
+    <script src="study.js"></script>
+    <script src="canvas-renderer.js"></script>
+    <script src="margins.js"></script><script src="sets.js"></script><script src="assets/surface-swatches.js"></script><script src="assets/ink-grain.js"></script><script src="environments.js"></script><script src="miniature.js"></script><script src="theatre.js"></script><script src="world.js"></script>
+    <script src="environment-controls.js"></script><script src="horizon.js"></script><script src="exchanges.js"></script><script src="app.js"></script>
+  </body>
+</html>
